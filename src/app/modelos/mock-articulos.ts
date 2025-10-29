@@ -1,5 +1,5 @@
 export interface Articulo {
-  id: String;
+  id: string;
   nombre: string;
   descripcion: string;
   categoria: string;

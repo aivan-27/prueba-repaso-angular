@@ -18,6 +18,7 @@ export class Articulosservice {
   }
   guardarArticulo(articulo: Articulo): void {
     this.Articulos.push(articulo);
+    console.log('Artículo guardado:', articulo); 
   }
   modificarArticulo(id: string, articuloActualizado: Articulo): void {
     const index = this.Articulos.findIndex(articulo => articulo.id === id);

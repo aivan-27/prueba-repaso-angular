@@ -6,28 +6,28 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-nuevoarticulo',
+  standalone: true,
   imports: [RouterLink, FormsModule],
   templateUrl: './nuevoarticulo.html',
-  styleUrl: './nuevoarticulo.css'
+  styleUrls: ['./nuevoarticulo.css']
 })
+
 export class Nuevoarticulo {
-  nuevoArticulo !: Articulo;
+  nuevoArticulo: Articulo = {
+    id: '',
+    nombre: '',
+    descripcion: '',
+    categoria: '',
+    unidades: 0,
+    precio: 0
+  };
 
-  constructor(private articulosService: Articulosservice) {
+  constructor(private articulosService: Articulosservice) { }
 
-  }
-  onSubmit(form: any) {
-    this.nuevoArticulo = {
-      id: form.value.id,
-      nombre: form.value.nombre,
-      descripcion: form.value.descripcion,
-      categoria: form.value.categoria,
-      unidades: form.value.unidades,
-      precio: form.value.precio
-    };
+  onSubmit(form :any) {
+    console.log('Formulario enviado:', this.nuevoArticulo); // Verificar en consola
     this.articulosService.guardarArticulo(this.nuevoArticulo);
-    form.reset();
-    alert('Artículo guardado:');
+    form.reset(); // Reiniciar el formulario
+    alert('Artículo guardado ✅');
   }
-
-} 
+}
