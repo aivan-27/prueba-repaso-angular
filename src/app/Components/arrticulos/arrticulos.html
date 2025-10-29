@@ -1,0 +1,14 @@
+<button ><a class="nav-link" routerLink="/guardar">Nuevo</a></button>
+<h1>Articulos</h1>
+
+@for (Articulo of Articulos; track $index) {
+    <table>
+        <tr>
+            <td>{{Articulo.nombre}}</td>
+            <td>{{Articulo.precio}}</td>
+            <td><button><a class="nav-link" routerLink="/articulo/{{Articulo.id}}">Ver artículo</a></button></td>
+            <td><button><a class="nav-link" routerLink="/modificar/{{Articulo.id}}">Modificar</a></button></td>
+            <td><button><a class="nav-link" routerLink="/eliminar/{{Articulo.id}}">Eliminar</a></button></td>
+        </tr>
+    </table>
+}
